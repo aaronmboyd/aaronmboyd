@@ -1,0 +1,51 @@
+name: Update stats card
+
+# The Vercel stats card needs 5-8 s on a cold request. GitHub's image proxy
+# (Camo) stops after about 4 s, so the README serves a committed copy instead.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: true
+
+env:
+  CARD_URL: "https://github-readme-stats-two-zeta-46.vercel.app/api?username=aaronmboyd&include_all_commits=true&show=prs_merged_percentage&theme=blue-green&rank_icon=default&custom_title=aaronmboyd"
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download card
+        run: |
+          curl -sS -f --retry 5 --retry-delay 10 --retry-all-errors \
+            --max-time 60 -o stats.new.svg "$CARD_URL"
+
+      - name: Validate card
+        run: |
+          # An error card is also an SVG. Keep the old file if the card is not a stats card.
+          grep -q '<svg' stats.new.svg
+          grep -q 'data-testid="rank-circle"' stats.new.svg
+          ! grep -q 'Something went wrong' stats.new.svg
+          mv stats.new.svg stats.svg
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- stats.svg; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.svg
+          git commit -m "Update stats card"
+          git push
