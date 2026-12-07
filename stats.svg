@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">aaronmboyd, Rank: A</title>
-        <desc id="descId">Total Stars Earned: 35, Total Commits  : 35, Total PRs: 3332, Merged PRs Percentage: 96.22, Total Issues: 1635, Contributed to (last year): 8</desc>
+        <desc id="descId">Total Stars Earned: 35, Total Commits  : 35, Total PRs: 3335, Merged PRs Percentage: 96.28, Total Issues: 1635, Contributed to (last year): 8</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -191,7 +191,7 @@
         x="199.01"
         y="12.5"
         data-testid="prs_merged_percentage"
-      >96.22 %</text>
+      >96.28 %</text>
     </g>
   </g><g transform="translate(0, 100)">
     <g class="stagger" style="animation-delay: 1050ms" transform="translate(25, 0)">
